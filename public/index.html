@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pling</title>
+<meta name="description" content="Learn simple piano songs by watching the notes fall.">
+<meta name="theme-color" content="#eef0ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pling">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="f" d="M7.500 5.200v13.600L18.800 12z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.500v13M16 5.500v13" stroke-width="4"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6.500 9.500a5.800 5.800 0 0 1 11.600 0c0 4-3.600 4.600-3.600 8a3 3 0 0 1-5.700 1.300M9.700 9.700a2.600 2.600 0 0 1 5.200 0c0 1.800-2 2-2 3.700"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 13V4.800a1.700 1.700 0 0 1 3.400 0V11m0-.8a1.600 1.600 0 0 1 3.200 0V12m0-.6a1.600 1.600 0 0 1 3.200 0V16c0 3.300-2.300 5.500-5.600 5.500-3 0-4.300-1.200-5.700-3.700l-2.200-3.700c-1-1.800 1-3 2.200-1.700L9 14"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4.500 11.500V10A3.500 3.500 0 0 1 8 6.500h10.500m-3-3 3 3-3 3M19.500 12.500V14a3.500 3.500 0 0 1-3.500 3.500H5.500m3 3-3-3 3-3"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect class="f" x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3.500M8.500 21.500h7"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.500" cy="7" r="2.500"/><circle cx="9.500" cy="17" r="2.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.500-5.400L5 9m0-5v5h5"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><path d="M4 5.500h16v13H4zM9.300 12v6.500M14.700 12v6.500"/><path class="f" d="M7.800 5.500h3V12h-3zM13.200 5.500h3V12h-3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path class="f" d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/></symbol>
+  <symbol id="i-turtle" viewBox="0 0 32 24"><path class="f" d="M5 15.500C5 9.500 9 6 14 6s9 3.500 9 9.500z"/><circle class="f" cx="26.500" cy="11.500" r="3"/><path d="M4 16.500h20.500l2-2M8.500 17.500v2.500M19.500 17.500v2.500"/></symbol>
+  <symbol id="i-rabbit" viewBox="0 0 32 24"><path class="f" d="M5 18.500c0-5.500 4-8.500 9.500-8.500 3 0 4 .5 5.500.5 0-1.500 1.500-3 4-3 3 0 5 2 5 4.200 0 1.800-1.500 3-4 3-.5 2-1.500 3.800-3.500 3.800z"/><circle class="f" cx="5" cy="14.500" r="2.300"/><path d="M22.500 8.500 17 3M25 8 22 2M8 20h4M18 20h4"/></symbol>
+</svg>
+
+<main id="home">
+  <header class="top">
+    <h1>Pling</h1>
+    <button class="pill" id="free-btn"><svg class="ico"><use href="#i-keys"/></svg><span data-t="free"></span></button>
+    <button class="round" data-open="settings" data-tl="settings"><svg class="ico"><use href="#i-gear"/></svg></button>
+  </header>
+  <div id="songs"></div>
+</main>
+
+<main id="play" hidden>
+  <header class="bar">
+    <button class="round" id="back" data-tl="songs"><svg class="ico"><use href="#i-back"/></svg></button>
+    <h2 id="title"></h2>
+    <div class="songonly controls">
+      <button class="round big" id="toggle"><svg class="ico"><use href="#i-play"/></svg></button>
+      <div class="modes" role="radiogroup" data-tl="mode">
+        <button role="radio" data-mode="listen"><svg class="ico"><use href="#i-ear"/></svg><span data-t="listen"></span></button>
+        <button role="radio" data-mode="play"><svg class="ico"><use href="#i-hand"/></svg><span data-t="myturn"></span></button>
+      </div>
+      <div class="speed">
+        <button id="slower" data-tl="slower"><svg class="ico wide"><use href="#i-turtle"/></svg></button>
+        <input id="speed" type="range" min="30" max="120" step="10" data-tl="speed">
+        <button id="faster" data-tl="faster"><svg class="ico wide"><use href="#i-rabbit"/></svg></button>
+        <output id="speed-out" for="speed"></output>
+      </div>
+      <button class="round" id="repeat" aria-pressed="false" data-tl="repeat"><svg class="ico"><use href="#i-repeat"/></svg></button>
+    </div>
+    <button class="round" id="mic" aria-pressed="false" data-tl="mic"><svg class="ico"><use href="#i-mic"/></svg></button>
+    <button class="round abc" id="letters" aria-pressed="true" data-tl="letters">Aa</button>
+    <button class="round" id="sound" aria-pressed="true" data-tl="sound"><svg class="ico"><use href="#i-sound"/></svg></button>
+  </header>
+  <div id="phrases" class="songonly"></div>
+  <div id="stage">
+    <canvas id="fall"></canvas>
+    <div id="choose" hidden>
+      <button data-start="listen"><svg class="ico"><use href="#i-ear"/></svg><span data-t="listen"></span></button>
+      <button data-start="play"><svg class="ico"><use href="#i-hand"/></svg><span data-t="myturn"></span></button>
+    </div>
+    <p id="say" role="status" hidden></p>
+    <div id="done" role="status" hidden>
+      <div class="pic"></div>
+      <p></p>
+      <div class="row">
+        <button class="pill" id="again"><svg class="ico"><use href="#i-again"/></svg><span></span></button>
+        <button class="pill" id="more"><svg class="ico"><use href="#i-keys"/></svg><span data-t="songs"></span></button>
+      </div>
+    </div>
+  </div>
+  <div id="keys"></div>
+</main>
+
+<dialog id="settings" aria-labelledby="set-h">
+  <div class="set-top"><h2 id="set-h" data-t="settings"></h2><button class="round" data-close data-tl="close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="set"><span data-t="language"></span><div class="modes" data-set="lang"><button data-v="en">English</button><button data-v="no">Norsk</button></div></div>
+  <div class="set"><span data-t="letters"></span><div class="modes" data-set="letters"><button data-v="1" data-t="on"></button><button data-v="" data-t="off"></button></div></div>
+  <div class="set"><span data-t="seventh"></span><div class="modes" data-set="h"><button data-v="">B</button><button data-v="1">H</button></div></div>
+  <div class="set"><div><span data-t="midi"></span><small id="midi-say"></small></div><button class="pill" id="midi" data-t="connect"></button></div>
+  <div class="set"><div><span data-t="labels"></span><small data-t="labelsSay"></small></div><button class="pill" id="print" data-t="print"></button></div>
+</dialog>
+
+<section id="sheet" aria-hidden="true"></section>
+
+<script src="js/songs.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ear.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
