@@ -1,5 +1,7 @@
 # Pling
 
+The piano room in Lekehuset, and an app of its own.
+
 A pastel piano for kids. Notes fall from above and land on the key to press.
 
 ## Online
@@ -21,13 +23,20 @@ Double-click `public/index.html`, or run `node serve.mjs`, which also prints an 
 - **Strips under the buttons**: the parts of the song. Tap one to jump there; the loop button repeats it.
 - **Aa**: letters on or off.
 - **Free play**: no song, just the piano.
-- **Settings**: English or Norwegian, B or H, connect a digital piano by USB (Chrome or Edge), and print colour labels for a real piano.
+- **Settings**: Norwegian (standard) or English, H or B, connect a digital piano by USB (Chrome or Edge), and print colour labels for a real piano.
 - Computer keyboard: `A S D F…` are white keys, the row above has the black ones, `Space` plays and pauses.
 
-Stars and settings stay on the device. No accounts, no tracking, no ads.
+Stars, settings and your own songs stay on the device. No accounts, no tracking, no ads.
 
 ## Add a song
 
-Add an entry to `public/js/songs.js` (the notation is explained at the top) and a picture with the same id to `public/js/art.js`. Run `npm test` to check that the rhythm adds up. The home screen is laid out for 14 songs, two octaves of seven.
+**In the app, for one family:** tap **Ny sang** (New song).
+
+- *Play it in*: tap Record and play the melody slowly, one note at a time, on the screen or on a real piano with the microphone on. Pling evens out the rhythm.
+- *MIDI file*: Pling picks out the right-hand melody.
+
+Then give it a name and a picture. "Fewer black keys" moves it to an easier key. The pencil in the song changes it, deletes it, or copies a link that opens the same song on another device. These songs are stored only on the device, and the link carries the notes itself, so nothing is uploaded. Use this for songs that are still under copyright.
+
+**For everyone, in the code:** add an entry to `public/js/songs.js` (the notation is explained at the top) and a picture with the same id to `public/js/art.js`. Run `npm test` to check that the rhythm adds up and that the microphone can follow it. Only add melodies that are free to publish.
 
 The Grandstander font is used under the SIL Open Font License (`public/fonts/LICENSE.txt`).

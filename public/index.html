@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pling</title>
-<meta name="description" content="Learn simple piano songs by watching the notes fall.">
+<meta name="description" content="Lær enkle pianosanger ved å se notene falle.">
 <meta name="theme-color" content="#eef0ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -18,6 +18,11 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4.500 7.500 12l7.500 7.500"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11.500 12 4.500l8 7M6 10.500V19h12v-8.500"/><path class="f" d="M10.500 19v-4.500h3V19z"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M5 19l1-4.500L16 4.500l3.500 3.500-10 10zM13.500 7l3.500 3.500"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-rec" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect class="f" x="6.500" y="6.500" width="11" height="11" rx="2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path class="f" d="M7.500 5.200v13.600L18.800 12z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5.500v13M16 5.500v13" stroke-width="4"/></symbol>
   <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6.500 9.500a5.800 5.800 0 0 1 11.600 0c0 4-3.600 4.600-3.600 8a3 3 0 0 1-5.700 1.300M9.700 9.700a2.600 2.600 0 0 1 5.200 0c0 1.800-2 2-2 3.700"/></symbol>
@@ -37,8 +42,10 @@
 
 <main id="home">
   <header class="top">
+    <a class="round" id="house" href="../lekehuset/" data-tl="house" hidden><svg class="ico"><use href="#i-house"/></svg></a>
     <h1>Pling</h1>
-    <button class="pill" id="free-btn"><svg class="ico"><use href="#i-keys"/></svg><span data-t="free"></span></button>
+    <button class="round" id="add" data-tl="newsong"><svg class="ico"><use href="#i-plus"/></svg></button>
+    <button class="pill" id="free-btn" data-tl="free"><svg class="ico"><use href="#i-keys"/></svg><span data-t="free"></span></button>
     <button class="round" data-open="settings" data-tl="settings"><svg class="ico"><use href="#i-gear"/></svg></button>
   </header>
   <div id="songs"></div>
@@ -62,6 +69,8 @@
       </div>
       <button class="round" id="repeat" aria-pressed="false" data-tl="repeat"><svg class="ico"><use href="#i-repeat"/></svg></button>
     </div>
+    <button class="pill freeonly" id="rec" data-tl="record" hidden><svg class="ico"><use href="#i-rec"/></svg><span></span></button>
+    <button class="round" id="edit" data-tl="edit" hidden><svg class="ico"><use href="#i-pen"/></svg></button>
     <button class="round" id="mic" aria-pressed="false" data-tl="mic"><svg class="ico"><use href="#i-mic"/></svg></button>
     <button class="round abc" id="letters" aria-pressed="true" data-tl="letters">Aa</button>
     <button class="round" id="sound" aria-pressed="true" data-tl="sound"><svg class="ico"><use href="#i-sound"/></svg></button>
@@ -95,9 +104,29 @@
   <div class="set"><div><span data-t="labels"></span><small data-t="labelsSay"></small></div><button class="pill" id="print" data-t="print"></button></div>
 </dialog>
 
+<dialog id="new" aria-labelledby="new-h">
+  <div class="set-top"><h2 id="new-h" data-t="newsong"></h2><button class="round" data-shut data-tl="close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <div class="set"><div><span data-t="byplay"></span><small data-t="byplaySay"></small></div><button class="pill" id="new-play"><svg class="ico"><use href="#i-rec"/></svg><span data-t="start"></span></button></div>
+  <div class="set"><div><span data-t="byfile"></span><small data-t="byfileSay"></small></div><button class="pill" id="new-file" data-t="choose"></button><input type="file" id="file" accept=".mid,.midi,audio/midi" hidden></div>
+  <p class="warn" id="new-say" role="status" hidden></p>
+</dialog>
+
+<dialog id="song-form" aria-labelledby="sf-h">
+  <form method="dialog">
+  <div class="set-top"><h2 id="sf-h" data-t="yoursong"></h2><button type="button" class="round" data-shut data-tl="close"><svg class="ico"><use href="#i-close"/></svg></button></div>
+  <label class="field"><span data-t="name"></span><input id="sf-name" maxlength="60" autocomplete="off"></label>
+  <div class="field"><span data-t="picture"></span><div id="sf-art" role="radiogroup"></div></div>
+  <div class="row"><button type="button" class="pill" id="sf-easy" data-t="easier"></button><button type="button" class="pill" id="sf-link" data-t="link" hidden></button><button type="button" class="pill" id="sf-del" data-t="del" hidden></button></div>
+  <details class="field"><summary data-t="notes"></summary><textarea id="sf-notes" rows="6" spellcheck="false" autocapitalize="off"></textarea><small data-t="notesSay"></small></details>
+  <p class="warn" id="sf-say" role="status" hidden></p>
+  <div class="row"><button class="pill dark" id="sf-save" data-t="save"></button></div>
+  </form>
+</dialog>
+
 <section id="sheet" aria-hidden="true"></section>
 
 <script src="js/songs.js"></script>
+<script src="js/makesong.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/ear.js"></script>
 <script src="js/audio.js"></script>

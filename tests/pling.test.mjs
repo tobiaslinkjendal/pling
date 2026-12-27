@@ -6,9 +6,9 @@ const { SONGS, parseSong, Player } = globalThis;
 const LET = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const run = (p, s) => { for (let i = 0; i < s * 60; i++) p.tick(1 / 60); };
 
-test('14 songs with unique ids', () => {
-  assert.equal(SONGS.length, 14);
-  assert.equal(new Set(SONGS.map((s) => s.id)).size, 14);
+test('28 songs with unique ids', () => {
+  assert.equal(SONGS.length, 28);
+  assert.equal(new Set(SONGS.map((s) => s.id)).size, 28);
 });
 
 for (const s of SONGS) test(`${s.id}: fits its bars and the keyboard`, () => {
@@ -31,7 +31,7 @@ test('listen plays every note once, in order, and finishes', () => {
   for (const s of SONGS) {
     const got = []; let ended = 0, fin = 0;
     const p = new Player(s, { note: (n) => got.push(n.midi), end: () => ended++, finish: () => fin++ });
-    p.playing = true; run(p, 180);
+    p.playing = true; run(p, 300);
     assert.deepEqual(got, p.notes.map((n) => n.midi));
     assert.equal(ended, got.length); assert.equal(fin, 1);
   }
@@ -51,7 +51,7 @@ test('my turn: a finished song earns the star', () => {
   for (const s of SONGS) {
     let star = null;
     const p = new Player(s, { finish: (all) => (star = all) }); p.setMode('play'); p.playing = true;
-    for (let i = 0; i < 60 * 400 && star === null; i++) { p.tick(1 / 60); if (p.waiting) p.press(p.next.midi); }
+    for (let i = 0; i < 60 * 600 && star === null; i++) { p.tick(1 / 60); if (p.waiting) p.press(p.next.midi); }
     assert.equal(star, true);
   }
 });
@@ -64,7 +64,7 @@ test('too-early presses do not count', () => {
 test('repeat stays inside the phrase, in both modes', () => {
   for (const mode of ['listen', 'play']) {
     const heard = [];
-    const p = new Player(SONGS[1], { note: (n) => heard.push(n.phrase), hit: (n) => heard.push(n.phrase), finish: () => assert.fail('finished') });
+    const p = new Player(SONGS.find((s) => s.id === 'lisa'), { note: (n) => heard.push(n.phrase), hit: (n) => heard.push(n.phrase), finish: () => assert.fail('finished') });
     p.setMode(mode); p.repeat = true; p.seek(1); p.playing = true;
     for (let i = 0; i < 60 * 60; i++) { p.tick(1 / 60); if (p.waiting) p.press(p.next.midi); }
     assert.ok(heard.length > 10); assert.ok(heard.every((x) => x === 1));

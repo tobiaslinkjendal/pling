@@ -14,50 +14,69 @@
       play: 'Play', pause: 'Pause', part: 'Part', again: 'Again', won: 'You played it!', heard: 'Now you try!',
       midiAsk: 'Plug it in with a USB cable first', midiNone: 'No piano found. Check the cable and that the piano is on.', midiNo: 'This browser cannot connect to pianos. Try Chrome or Edge on a computer or Android tablet.', midiDenied: 'The browser blocked it. Allow MIDI devices for this page and try again.', midiOk: 'Connected: ',
       mic: 'Listen to my piano', micOn: 'I am listening. Play on your piano!', micNo: 'The microphone is blocked. Allow it for this page and try again.', micNone: 'No microphone found on this device.',
-      middle: 'middle C', sheet: 'Print at 100% size (not “fit to page”). Cut along the outer edge and stand the strips behind the keys, or cut out each label and lay it on its key. Middle C is the C closest to the middle of the piano.' },
+      middle: 'middle C', sheet: 'Print at 100% size (not “fit to page”). Cut along the outer edge and stand the strips behind the keys, or cut out each label and lay it on its key. Middle C is the C closest to the middle of the piano.',
+      house: 'To the playhouse', newsong: 'New song', byplay: 'Play it', byplaySay: 'Press Record and play the tune slowly, one note at a time. On the screen or on a real piano.', byfile: 'Use a MIDI file', byfileSay: 'Pling picks out the right-hand tune by itself.', start: 'Start', choose: 'Choose file',
+      record: 'Record', stop: 'Stop', edit: 'Change the song', yoursong: 'Your song', name: 'Name', picture: 'Picture', easier: 'Fewer black keys', link: 'Copy link', copied: 'The link is copied. Open it on the tablet to get the song there.', del: 'Delete', sure: 'Press once more to delete', notes: 'Edit the notes', save: 'Save',
+      notesSay: 'One line per phrase. c is higher than C, G, is lower. C# is a black key. *2 is twice as long, - is a pause.', badName: 'Give the song a name.', badNotes: 'Pling cannot read these notes: ', badFile: 'Pling found no tune in that file. It must be a MIDI file (.mid).', badLink: 'That song link does not work.', noRoom: 'The song could not be saved on this device.' },
     no: { free: 'Spill fritt', settings: 'Innstillinger', songs: 'Sanger', mode: 'Modus', listen: 'Lytt', myturn: 'Min tur', slower: 'Saktere', faster: 'Raskere', speed: 'Fart',
       repeat: 'Gjenta denne delen', letters: 'Bokstaver på tangentene', sound: 'Lyd', close: 'Lukk', language: 'Språk', on: 'På', off: 'Av', seventh: 'Tangenten etter A heter',
       midi: 'Digitalt piano', connect: 'Koble til', labels: 'Merkelapper til et ekte piano', labelsSay: 'Skriver ut fargestriper som passer til skjermen', print: 'Skriv ut',
       play: 'Spill', pause: 'Pause', part: 'Del', again: 'Igjen', won: 'Du klarte det!', heard: 'Nå er det din tur!',
       midiAsk: 'Koble det til med USB-kabel først', midiNone: 'Fant ikke noe piano. Sjekk kabelen og at pianoet er på.', midiNo: 'Denne nettleseren kan ikke koble til piano. Prøv Chrome eller Edge på en PC eller et Android-nettbrett.', midiDenied: 'Nettleseren stoppet det. Tillat MIDI-enheter for denne siden og prøv igjen.', midiOk: 'Tilkoblet: ',
       mic: 'Hør på pianoet mitt', micOn: 'Jeg lytter. Spill på pianoet ditt!', micNo: 'Mikrofonen er blokkert. Tillat den for denne siden og prøv igjen.', micNone: 'Fant ingen mikrofon på denne enheten.',
-      middle: 'midterste C', sheet: 'Skriv ut i 100 % størrelse (ikke «tilpass til siden»). Klipp langs ytterkanten og sett stripene bak tangentene, eller klipp ut hver lapp og legg den på tangenten. Midterste C er den C-en som er nærmest midten av pianoet.' },
+      middle: 'midterste C', sheet: 'Skriv ut i 100 % størrelse (ikke «tilpass til siden»). Klipp langs ytterkanten og sett stripene bak tangentene, eller klipp ut hver lapp og legg den på tangenten. Midterste C er den C-en som er nærmest midten av pianoet.',
+      house: 'Til Lekehuset', newsong: 'Ny sang', byplay: 'Spill den inn', byplaySay: 'Trykk Ta opp og spill melodien sakte, én tone om gangen. På skjermen eller på et ekte piano.', byfile: 'Bruk en MIDI-fil', byfileSay: 'Pling finner melodien til høyre hånd selv.', start: 'Start', choose: 'Velg fil',
+      record: 'Ta opp', stop: 'Stopp', edit: 'Endre sangen', yoursong: 'Sangen din', name: 'Navn', picture: 'Bilde', easier: 'Færre svarte tangenter', link: 'Kopier lenke', copied: 'Lenken er kopiert. Åpne den på nettbrettet for å få sangen dit.', del: 'Slett', sure: 'Trykk en gang til for å slette', notes: 'Endre notene', save: 'Lagre',
+      notesSay: 'Én linje per frase. c er lysere enn C, G, er mørkere. C# er en svart tangent. H skrives B. *2 er dobbelt så langt, - er en pause.', badName: 'Gi sangen et navn.', badNotes: 'Pling kan ikke lese disse notene: ', badFile: 'Pling fant ingen melodi i filen. Det må være en MIDI-fil (.mid).', badLink: 'Denne sanglenken virker ikke.', noRoom: 'Sangen kunne ikke lagres på denne enheten.' },
   };
 
   /* ---------- Saved choices ---------- */
-  const norsk = /^(no|nb|nn)/i.test(navigator.language || '');
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('pling')) || {}; } catch {}
-  const S = { lang: norsk ? 'no' : 'en', h: norsk, letters: true, sound: true, speed: 70, mic: false, stars: {}, ...saved };
+  const S = { lang: 'no', h: true, letters: true, sound: true, speed: 70, mic: false, stars: {}, ...saved };
+  if (!S.v) { S.v = 2; S.lang = 'no'; S.h = true; } // everyone starts in Norwegian; English is still in the settings
   const save = () => { try { localStorage.setItem('pling', JSON.stringify(S)); } catch {} };
   const t = (k) => TEXT[S.lang][k];
   const letter = (m) => { const l = LETTERS[m % 12]; return l === 'B' && S.h ? 'H' : l; };
 
+  /* ---------- Songs made at home. They stay on this device. ---------- */
+  const asSong = (s) => ({ ...s, en: s.navn, no: s.navn, bar: 4 });
+  let mine = [];
+  try { for (const s of JSON.parse(localStorage.getItem('pling-songs')) || []) try { mine.push(asSong({ ...MakeSong.check(s), id: String(s.id) })); } catch {} } catch {}
+  const songs = () => [...mine, ...SONGS];
+  const keep = () => { try { localStorage.setItem('pling-songs', JSON.stringify(mine.map(({ id, navn, art, bpm, phrases }) => ({ id, navn, art, bpm, phrases })))); return true; } catch { return false; } };
+  const esc = (x) => x.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const artOf = (s) => songArt(s.art || s.id);
+
   /* ---------- Home ---------- */
   function drawHome() {
-    $('#songs').innerHTML = SONGS.map((s, i) => {
+    $('#songs').innerHTML = songs().map((s, i) => {
       const k = 'cdefgab'[i % 7];
       return `<button class="song ${'cdfga'.includes(k) ? 'sharp' : ''}" data-id="${s.id}" style="--k:var(--${k})">
-        ${songArt(s.id)}<span class="name">${s[S.lang]}</span>
+        ${artOf(s)}<span class="name">${esc(s[S.lang])}</span>
         ${S.stars[s.id] ? '<span class="star"><svg class="ico"><use href="#i-star"/></svg></span>' : ''}</button>`;
-    }).join('');
+    }).join('') + `<button class="song add"><span class="plus"><svg class="ico"><use href="#i-plus"/></svg></span><span class="name">${t('newsong')}</span></button>`;
   }
   $('#songs').addEventListener('click', (e) => {
     const b = e.target.closest('.song');
     if (!b) return;
-    const song = SONGS.find((s) => s.id === b.dataset.id);
+    if (b.matches('.add')) { newSong(); return; }
+    const song = songs().find((s) => s.id === b.dataset.id);
     if (S.sound) { const m = parseSong(song).notes[0].midi; Piano.on(m); setTimeout(() => Piano.off(m), 350); }
     b.classList.add('down');
     setTimeout(() => location.assign('#' + song.id), calm.matches ? 0 : 130);
   });
+  const newSong = () => { warn('#new-say'); $('#new').showModal(); };
+  $('#add').onclick = newSong;
   $('#free-btn').onclick = () => location.assign('#free');
 
   /* ---------- Which screen (so the browser's back button works) ---------- */
   let player = null, free = false, songKey = 'c';
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
-    const i = SONGS.findIndex((s) => s.id === id);
-    stop();
+    if (id.startsWith('sang=')) { addFromLink(id.slice(5)); return; }
+    const list = songs(), i = list.findIndex((s) => s.id === id);
+    stop(); recording(false);
     free = id === 'free';
     player = null;
     const playing = free || i >= 0;
@@ -65,6 +84,7 @@
     $('#play').hidden = !playing;
     $('#play').classList.toggle('free', free);
     $$('.songonly').forEach((el) => (el.hidden = free));
+    $('#rec').hidden = !free; $('#edit').hidden = !mine.some((s) => s.id === id);
     $('#done').hidden = true;
     $('#choose').hidden = free;
     trails = []; bits = [];
@@ -73,7 +93,7 @@
       $('#title').textContent = t('free');
       layout();
       Piano.warm(keys.map((k) => k.m));
-    } else openSong(SONGS[i], 'cdefgab'[i % 7]);
+    } else openSong(list[i], 'cdefgab'[i % 7]);
     document.title = $('#title').textContent + ' – Pling';
     requestAnimationFrame(frame);
   }
@@ -149,7 +169,7 @@
       if (!player || player.song.id !== id || !player.finished || player.playing) return;
       const d = $('#done');
       d.style.setProperty('--k', `var(--${songKey})`);
-      $('.pic', d).innerHTML = songArt(id) + (won && star ? '<span class="star"><svg class="ico"><use href="#i-star"/></svg></span>' : '');
+      $('.pic', d).innerHTML = artOf(player.song) + (won && star ? '<span class="star"><svg class="ico"><use href="#i-star"/></svg></span>' : '');
       $('p', d).textContent = t(won ? 'won' : 'heard');
       $('#again span').textContent = t(won ? 'again' : 'myturn');
       $('#again use').setAttribute('href', won ? '#i-again' : '#i-hand');
@@ -227,6 +247,7 @@
   const sound = (m) => { if (S.sound) Piano.on(m); };
 
   function down(m, who, anyOctave = false) {
+    if (take) take.push({ midi: m, on: now(), off: 0, who });
     held.set(m, who);
     sound(m);
     light(m, who, true);
@@ -241,6 +262,7 @@
   function up(m, who) {
     held.delete(m);
     light(m, who, false);
+    if (take) for (const e of take) if (e.midi === m && e.who === who && !e.off) e.off = now();
     trails.forEach((x) => { if (x.m === m && x.who === who && !x.off) x.off = now(); });
     // Let a correctly played long note ring for its full length.
     if (!player || !player.notes.some((n) => n.state === 'on' && n.midi === m)) Piano.off(m);
@@ -274,7 +296,7 @@
   $('#keys').addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
 
   addEventListener('keydown', (e) => {
-    if ($('#play').hidden || $('#settings').open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if ($('#play').hidden || $('dialog[open]') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.code === 'Space' && player) {
       const b = document.activeElement;
       if (b?.tagName === 'BUTTON' && b.matches(':focus-visible')) return;
@@ -439,6 +461,7 @@
     let k = m;                                   // show it on the nearest key we have on screen
     while (k < keys[0].m) k += 12;
     while (k > keys[keys.length - 1].m) k -= 12;
+    if (take) take.push({ midi: m, on: now(), off: 0, who: 'mic' });
     if (player) player.press(m, true);
     else trails.push({ m: k, on: now(), off: now() + 0.35, who: 'mic' });
     light(k, 'mic', true);
@@ -452,12 +475,76 @@
     sync();
   };
 
+  /* ---------- Making a song ---------- */
+  let take = null, draft = null;
+  function warn(at, text = '') { const el = $(at); el.hidden = !text; el.textContent = text; }
+  function recording(on) {
+    take = on ? [] : null;
+    const b = $('#rec'); b.classList.toggle('on', on);
+    $('use', b).setAttribute('href', on ? '#i-stop' : '#i-rec'); $('span', b).textContent = t(on ? 'stop' : 'record'); b.setAttribute('aria-label', t(on ? 'stop' : 'record'));
+    wake(on);
+  }
+  $('#rec').onclick = () => {
+    if (!take) { Piano.start(); recording(true); return; }
+    const end = now(), notes = take.sort((a, b) => a.on - b.on);
+    recording(false); micOff();
+    // The microphone hears a note start, not how long the key is held.
+    notes.forEach((n, i) => { if (n.who === 'mic') n.off = Math.min(n.on + 1.5, notes[i + 1]?.on ?? n.on + 1); else n.off ||= end; });
+    if (notes.length) form(MakeSong.fromTake(notes));
+  };
+  $('#new-play').onclick = () => { $('#new').close(); location.assign('#free'); };
+  $('#new-file').onclick = () => $('#file').click();
+  $('#file').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    try {
+      const s = MakeSong.fromMidi(await f.arrayBuffer());
+      $('#new').close();
+      form({ ...s, phrases: MakeSong.easier(s.phrases), navn: f.name.replace(/\.midi?$/i, '').replace(/[_-]+/g, ' ').slice(0, 60) });
+    } catch { warn('#new-say', t('badFile')); }
+  };
+  function form(s) {
+    draft = { art: 'twinkle', navn: '', ...s };
+    $('#sf-name').value = draft.navn; $('#sf-notes').value = draft.phrases.join('\n');
+    $('#sf-art').innerHTML = SONG_ART.map((a, i) => `<button type="button" role="radio" data-a="${a}" aria-checked="${a === draft.art}" aria-label="${t('picture')} ${i + 1}" style="--k:var(--${'cdefgab'[i % 7]})">${songArt(a)}</button>`).join('');
+    $('#sf-link').hidden = $('#sf-del').hidden = !draft.id; $('#sf-del').textContent = t('del'); warn('#sf-say');
+    $('#song-form').showModal();
+  }
+  $('#sf-art').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; draft.art = b.dataset.a; $$('#sf-art button').forEach((x) => x.setAttribute('aria-checked', x === b)); };
+  /* What is in the form now, or null after telling what is wrong. */
+  function read() {
+    const phrases = $('#sf-notes').value.split('\n').map((l) => l.trim()).filter(Boolean);
+    try { MakeSong.check({ ...draft, navn: 'x', phrases }); } catch (e) { $('#song-form details').open = true; warn('#sf-say', t('badNotes') + (/"(.*)"/.exec(e.message)?.[1] || '–')); return null; }
+    if (!$('#sf-name').value.trim()) { warn('#sf-say', t('badName')); $('#sf-name').focus(); return null; }
+    warn('#sf-say');
+    return { ...MakeSong.check({ ...draft, navn: $('#sf-name').value, phrases }), id: draft.id };
+  }
+  function store(s) {
+    const song = asSong({ ...s, id: s.id || 'egen-' + Date.now().toString(36) }), i = mine.findIndex((x) => x.id === song.id), before = mine;
+    mine = i < 0 ? [song, ...mine] : mine.map((x) => (x.id === song.id ? song : x));
+    if (keep()) return song.id;
+    mine = before; return null;
+  }
+  const show = (id) => { if (location.hash === '#' + id) route(); else location.assign('#' + id); };
+  $('#song-form form').onsubmit = (e) => { e.preventDefault(); const s = read(); if (!s) return; const id = store(s); if (!id) { warn('#sf-say', t('noRoom')); return; } $('#song-form').close(); show(id); };
+  $('#sf-easy').onclick = () => { try { $('#sf-notes').value = MakeSong.easier($('#sf-notes').value.split('\n').filter((l) => l.trim())).join('\n'); } catch { read(); } };
+  $('#sf-link').onclick = async () => { const s = read(); if (!s) return; const { id, ...rest } = s, url = location.href.split('#')[0] + '#sang=' + MakeSong.encode(rest); try { await navigator.clipboard.writeText(url); warn('#sf-say', t('copied')); } catch { prompt(t('link'), url); } };
+  $('#sf-del').onclick = (e) => { if (e.target.textContent !== t('sure')) { e.target.textContent = t('sure'); return; } mine = mine.filter((s) => s.id !== draft.id); delete S.stars[draft.id]; save(); keep(); $('#song-form').close(); show(''); };
+  $('#edit').onclick = () => { if (player.playing) play(false); form(player.song); };
+  function addFromLink(code) {
+    let s = null; try { s = MakeSong.decode(code); } catch {}
+    const same = s && mine.find((x) => x.navn === s.navn && x.phrases.join() === s.phrases.join()), id = s && (same?.id || store(s));
+    history.replaceState(null, '', '#' + (id || '')); route();
+    if (!id) { warn('#new-say', t(s ? 'noRoom' : 'badLink')); $('#new').showModal(); }
+  }
+  $$('[data-shut]').forEach((b) => (b.onclick = () => b.closest('dialog').close()));
+
   /* ---------- A real digital piano over USB (Web MIDI) ---------- */
   let midi = null;
   function midiPorts() {
     const ins = [...midi.inputs.values()].filter((p) => p.state === 'connected');
     for (const p of ins) p.onmidimessage = ({ data: [st, note, vel] }) => {
-      if ($('#play').hidden || $('#settings').open) return;
+      if ($('#play').hidden || $('dialog[open]')) return;
       const cmd = st & 0xf0;
       if (cmd === 0x90 && vel) down(note, 'midi', true);
       else if (cmd === 0x80 || cmd === 0x90) up(note, 'midi');
@@ -478,6 +565,7 @@
     $$('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
     $$('[data-tl]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.tl)); el.title = t(el.dataset.tl); });
     if (midi) midiPorts(); else $('#midi-say').textContent = t('midiAsk');
+    if (!take) $('#rec span').textContent = t('record');
     drawSheet(); sync();
   }
   function drawSheet() {
@@ -509,6 +597,9 @@
   addEventListener('resize', () => layout());
   addEventListener('hashchange', route);
   document.addEventListener('gesturestart', (e) => e.preventDefault());
+
+  // The playhouse leaves this behind when it is used on the same device.
+  try { $('#house').hidden = !localStorage.getItem('lekehuset'); } catch {}
 
   translate();
   route();

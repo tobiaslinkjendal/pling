@@ -1,4 +1,5 @@
-/* Songs. Every tune here is a traditional or public-domain melody.
+/* Songs. Every tune here is a traditional or public-domain melody. The Norwegian ones are
+ * transcribed from printed versions (trillian.mit.edu ABC collection, bethsnotesplus.com, Wikipedia).
  *
  * How to write one:
  *   C D E F G A B   notes in the middle octave (C = middle C)
@@ -31,6 +32,80 @@
       'C C C D E*2 D*2 C E D D C*4',
       'D D D D A,*2 A,*2 D C B, A, G,*4',
       'C C C D E*2 D*2 C E D D C*4' ] },
+    { id: 'mikkel', en: "Mikkel the Fox", no: 'Mikkel Rev', bpm: 112, bar: 4, phrases: [
+      'E G C - E G C -',
+      'F A c A A*2 G*2',
+      'E G C - E G C -',
+      'D E F B, D*2 C*2' ] },
+    { id: 'bae', en: "Baa Baa Little Lamb", no: 'Bæ, bæ, lille lam', bpm: 168, bar: 4, phrases: [
+      'C*2 G*2 E E C*2 D D G, G, C*4',
+      'C*2 G*2 E E C*2 D D G, G, C*4',
+      'A F F F G*3 E F E D D E*2 - C',
+      'A*2 F*2 G*2 E E F F B, B, C*2 -*2' ] },
+    { id: 'bjornen', en: "The Bear Is Sleeping", no: 'Bjørnen sover', bpm: 168, bar: 4, phrases: [
+      'C C C E D D D F E E D D C*4',
+      'E E E E G*2 F*2 D D D D F*2 E*2',
+      'C C C E D D D F E E D D C*4' ] },
+    { id: 'kjole', en: "Look at My Dress", no: 'Se min kjole', bpm: 120, bar: 4, phrases: [
+      'C C D D B,/2 B,/2 A,/2 B,/2 C E',
+      'C C/2 C/2 D D G,/2 G,/2 A,/2 B,/2 C*2',
+      'E E/2 G/2 F F D/2 E/2 F/2 D/2 E C',
+      'C C D D G,/2 G,/2 A,/2 B,/2 C*2' ] },
+    { id: 'hjulene', en: "The Wheels on the Bus", no: 'Hjulene på bussen', bpm: 176, bar: 8, pulse: 2, pickup: 1, phrases: [
+      'G, C C/2 C/2 C E G E C*2',
+      'D D D*2 B, A, G,*1.5 G,/2',
+      'C C/2 C/2 C E G E C*2',
+      'D*2 G,*1.5 G,/2 C*3' ] },
+    { id: 'enebaer', en: "Round the Juniper Bush", no: 'Så går vi rundt om en enebærbusk', bpm: 192, bar: 4, phrases: [
+      'G G/2 A/2 G G/2 A/2 G G/2 F/2 E -',
+      'F F/2 E/2 D - G G/2 F/2 E -',
+      'G G/2 A/2 G G/2 A/2 G G/2 F/2 E -',
+      'F D G B, D*2 C*2' ] },
+    { id: 'glad', en: "If You're Happy", no: 'Er du veldig glad og vet det', bpm: 216, bar: 6, pulse: 3, pickup: 3, phrases: [
+      'G,*2 G, C*2 C C*2 C C*2 C B,*2 C D*3 -*3 -*3',
+      'G,*2 G, D*2 D D*2 D D*2 D C*2 D E*3 -*3 -*3',
+      'E*2 E F*2 F F*2 F A*2 A F*2 F E*2 E E*2 D C*2 C',
+      'E*2 E D*2 D D*2 C B,*2 B, A,*2 B, C*3 -*3 -*3' ] },
+    { id: 'paal', en: "Paul and His Chickens", no: 'Pål sine høner', bpm: 208, bar: 8, pulse: 2, phrases: [
+      'C*2 C E G*2 G E A*2 A F G*2 G*2',
+      'F*2 F D E*2 E C D*2 D B, C*2 -*2',
+      'G*3 E C*2 C E D*2 D C B,*2 G,*2',
+      'G*3 E C*2 C E D*2 D C B,*2 G,*2',
+      'C*2 C E G*2 G E A*2 A F G*2 G*2',
+      'F*2 F D E*2 E C D*2 D B, C*2 -*2' ] },
+    { id: 'fiske', en: "Row to the Fishing Spot", no: 'Ro, ro til fiskeskjær', bpm: 168, bar: 4, phrases: [
+      'G*2 G G A A A*2 G A G F E D C*2',
+      'F E D E F E D*2 F E D E F E D A',
+      'G F E D C c c A G F E D D C C*2' ] },
+    { id: 'per', en: "Per the Fiddler", no: 'Per Spelmann', bpm: 144, bar: 3, pickup: 1, phrases: [
+      'G G D F E C c B c A G*2',
+      'G G D F E C c B c A G*2 G',
+      'G*1.5 A/2 B c G E E*1.5 F/2 D G*2 G',
+      'G*1.5 A/2 B c G E E*1.5 F/2 D C*2 G',
+      'c*2 G E*2 D C/2 C/2 C E',
+      'C/2 C/2 C E D*2 B, C*2' ] },
+    { id: 'kjerringa', en: "The Old Woman with the Staff", no: 'Kjerringa med staven', bpm: 208, bar: 6, pulse: 2, phrases: [
+      'G*2 G*2 E*1.5 E/2 G*4 E*2 G*2 G*1.5 G/2 E*1.5 E/2 G*4 E*2',
+      'C*1.5 D/2 E*1.5 F/2 G*1.5 E/2 D*1.5 E/2 F*1.5 G/2 E*2 C*2 E*2 D*1.5 B,/2 C*4 C*2',
+      'C*1.5 D/2 E*1.5 F/2 G*1.5 E/2 D*1.5 E/2 F*1.5 G/2 E*2 C*2 E*2 D*1.5 B,/2 C*4 C*2' ] },
+    { id: 'julekveld', en: "I Am So Glad Each Christmas Eve", no: 'Jeg er så glad hver julekveld', bpm: 168, bar: 6, pulse: 3, pickup: 1, phrases: [
+      'G, C*2 C E*1.5 D/2 C B,*2 C D*2',
+      'G, D*2 E F*1.5 E/2 D E*4 -',
+      'G, C*2 C E*1.5 D/2 C B,*2 A, F*2',
+      'D C*2 C B,*1.5 A,/2 B, C*5' ] },
+    { id: 'gladejul', en: "Silent Night", no: 'Glade jul', bpm: 144, bar: 6, pulse: 3, phrases: [
+      'G*1.5 A/2 G E*3 G*1.5 A/2 G E*3',
+      'd*2 d B*2 B c*2 c G*3',
+      'A*2 A c*1.5 B/2 A G*1.5 A/2 G E*3',
+      'A*2 A c*1.5 B/2 A G*1.5 A/2 G E*3',
+      'd*2 d f*1.5 d/2 B c*3 e*2 -',
+      'c G E G*1.5 F/2 D C*3 -*3' ] },
+    { id: 'ojul', en: "O Christmas, You Season", no: 'O jul med din glede', bpm: 168, bar: 8, pulse: 2, pickup: 1, phrases: [
+      'C G*2 G G E*2 C C A*2 A A G*2 -',
+      'G c*2 G F E*2 G E D*4 C*3',
+      'c B B/2 c/2 d B G*2 c*2 B c d B G*2',
+      'c*2 B*2 A*2 G*2 F*2 E*2 D*2 C*2',
+      'E*2 D E F A G*2 F B, D*4 C*2 E*2 D*4 C*3' ] },
     { id: 'twinkle', en: 'Twinkle Twinkle', no: 'Blinke, blinke', bpm: 104, bar: 4, phrases: [
       'C C G G A A G*2',
       'F F E E D D C*2',
